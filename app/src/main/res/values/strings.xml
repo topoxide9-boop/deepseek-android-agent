@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeepSeek Agent</string>
+    <string name="subtitle_default">deepseek-chat · автономный агент</string>
+    <string name="subtitle_need_key">Укажите API-ключ DeepSeek</string>
+    <string name="subtitle_need_access">Включите службу специальных возможностей</string>
+    <string name="subtitle_ready">deepseek-chat · агент готов к работе</string>
+
+    <string name="settings_title">Подключение и доступы</string>
+    <string name="toggle_settings">Свернуть или развернуть настройки</string>
+    <string name="api_key_hint">API-ключ DeepSeek (sk-…)</string>
+    <string name="save_key">Сохранить ключ</string>
+    <string name="key_not_saved">Ключ не сохранён</string>
+    <string name="key_saved">Ключ сохранён локально · ••••%1$s</string>
+
+    <string name="accessibility_service_label">DeepSeek Android Agent</string>
+    <string name="accessibility_service_description">ИИ-агент DeepSeek управляет экраном по вашей команде: читает элементы интерфейса, нажимает, свайпает, вводит текст и запускает приложения. Перед опасными действиями запрашивает подтверждение.</string>
+    <string name="btn_access_enable">Включить службу специальных возможностей</string>
+    <string name="btn_access_settings">Служба включена · открыть настройки</string>
+    <string name="btn_access_starting">Служба запускается · открыть настройки</string>
+    <string name="btn_overlay_enable">Разрешить показ поверх окон (кнопка «Стоп»)</string>
+    <string name="btn_overlay_enabled">Показ поверх окон включён</string>
+    <string name="permission_hint">Если переключатель службы неактивен: «О приложении» → ⋮ → «Разрешить ограниченные настройки». Оверлей не обязателен, но добавляет плавающую кнопку остановки.</string>
+
+    <string name="logs_title">Живые логи</string>
+    <string name="clear">Очистить</string>
+    <string name="logs_placeholder">Здесь в реальном времени появятся вызовы инструментов и ответы агента…</string>
+    <string name="logs_cleared">Логи очищены. Новые события появятся здесь…</string>
+
+    <string name="input_hint">Напишите задачу агенту…</string>
+    <string name="send">Отправить</string>
+    <string name="stop">Остановить выполнение</string>
+    <string name="role_user">Вы</string>
+    <string name="role_agent">DeepSeek Agent</string>
+    <string name="role_error">Ошибка</string>
+    <string name="agent_thinking">Думаю и действую…</string>
+    <string name="welcome_message">Привет! Я DeepSeek-агент. Напишите задачу — например: «Открой настройки и включи Wi-Fi», «Найди в интернете курс доллара и посчитай 15% от 5000» или «Посчитай 1234 × 5678». Перед каждым нажатием я читаю экран, а опасные действия подтверждаю с вами.</string>
+
+    <string name="overlay_stop">■ СТОП</string>
+    <string name="confirm_title">Подтверждение действия</string>
+    <string name="confirm_positive">Подтвердить</string>
+    <string name="confirm_negative">Отмена</string>
+
+    <string name="toast_key_empty">Введите API-ключ DeepSeek</string>
+    <string name="toast_key_saved">API-ключ сохранён</string>
+    <string name="toast_no_accessibility_settings">Не удалось открыть настройки специальных возможностей</string>
+    <string name="toast_no_overlay_settings">Не удалось открыть настройки показа поверх окон</string>
+    <string name="toast_no_apps_for_overlay">Не найдено приложение настроек для разрешения оверлея</string>
+    <string name="msg_stopped">Выполнение остановлено пользователем.</string>
+    <string name="msg_no_key">Сначала сохраните API-ключ DeepSeek в блоке «Подключение и доступы».</string>
+    <string name="log_stopped">Выполнение остановлено пользователем</string>
+    <string name="log_confirmation">Ожидание подтверждения пользователя: %1$s</string>
+    <string name="log_confirmation_result">Пользователь %1$s действие</string>
+    <string name="confirmation_approved">подтвердил</string>
+    <string name="confirmation_denied">отклонил</string>
+</resources>

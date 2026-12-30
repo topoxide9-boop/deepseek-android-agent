@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#4D6BFE</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#E3E9FF</color>
+    <color name="on_primary_container">#1B2A6B</color>
+    <color name="secondary">#0E9384</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#E4F5F2</color>
+    <color name="on_secondary_container">#07443D</color>
+    <color name="background">#F3F5FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#E9EDF7</color>
+    <color name="surface_container_low">#EEF1F8</color>
+    <color name="surface_container">#E9EDF7</color>
+    <color name="surface_container_high">#E3E8F3</color>
+    <color name="surface_container_highest">#DCE2EF</color>
+    <color name="on_surface">#101828</color>
+    <color name="on_surface_variant">#5D6780</color>
+    <color name="outline">#D8DEEB</color>
+    <color name="error">#D92D20</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="user_bubble">#4D6BFE</color>
+    <color name="user_role_text">#DCE4FF</color>
+    <color name="user_text">#FFFFFF</color>
+    <color name="agent_bubble">#FFFFFF</color>
+    <color name="agent_text">#101828</color>
+    <color name="error_bubble">#FEF3F2</color>
+    <color name="error_text">#912018</color>
+
+    <color name="log_bg">#0B1220</color>
+    <color name="log_title">#E6EDF9</color>
+    <color name="log_text">#C9D4EA</color>
+    <color name="log_count">#7DD3FC</color>
+    <color name="log_action">#94A9D6</color>
+    <color name="log_dot">#34D399</color>
+</resources>

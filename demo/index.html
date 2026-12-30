@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HTML-стенд DeepSeek Android Agent: реальный DeepSeek API, Function Calling, симулятор Android и инструменты агента прямо в браузере.">
+  <meta name="theme-color" content="#0a0f18">
+  <title>DeepSeek Agent — HTML-стенд</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234d8cff'/%3E%3Cpath d='M17.5 5 8 18h7l-1 9 9.5-13h-7l1-9Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#chatPanel">Перейти к чату</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M17.5 5 8 18h7l-1 9 9.5-13h-7l1-9Z" fill="#fff"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>DeepSeek Agent</h1>
+        <p>HTML-стенд · агент и симулятор Android в браузере</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="status-pill"><span class="dot" aria-hidden="true"></span>deepseek-chat</span>
+      <a class="top-link" href="https://github.com/topoxide9-boop/deepseek-android-agent" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Симулятор Android и журнал">
+      <div class="panel phone-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Симулятор Android</h2>
+            <p>1080 × 1920 · инструменты агента работают с этим экраном</p>
+          </div>
+          <button class="btn btn-small btn-ghost" id="resetPhoneBtn" type="button">Сбросить</button>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen" id="phoneScreen" data-app="home">
+              <div class="statusbar" aria-hidden="true">
+                <span id="statusClock">12:30</span>
+                <span class="status-icons">
+                  <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
+                  <span id="statusWifi">Wi-Fi</span>
+                  <span class="battery"><i></i></span>
+                </span>
+              </div>
+
+              <section class="screen-body" data-screen="home">
+                <div class="home-hero">
+                  <p class="home-date" id="homeDate">Среда, 30 декабря</p>
+                  <h3>Добрый день</h3>
+                  <p>Попросите агента открыть приложение, включить Wi-Fi или отправить сообщение — он будет управлять этим экраном.</p>
+                </div>
+                <div class="app-grid">
+                  <button type="button" class="app-icon" data-ui="button" data-click="launch" data-package="com.android.settings" data-label="Настройки">
+                    <span class="app-glyph app-glyph-settings" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+                    </span>
+                    <span>Настройки</span>
+                  </button>
+                  <button type="button" class="app-icon" data-ui="button" data-click="launch" data-package="com.android.messages" data-label="Сообщения">
+                    <span class="app-glyph app-glyph-messages" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.2L4 19.5v-14Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+                    </span>
+                    <span>Сообщения</span>
+                  </button>
+                  <button type="button" class="app-icon" data-ui="button" data-click="launch" data-package="com.example.notes" data-label="Заметки">
+                    <span class="app-glyph app-glyph-notes" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 12h7M9 15.5h7"/></svg>
+                    </span>
+                    <span>Заметки</span>
+                  </button>
+                  <button type="button" class="app-icon" data-ui="button" data-click="launch" data-package="com.android.chrome" data-label="Браузер">
+                    <span class="app-glyph app-glyph-browser" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.5 3 14 0 17M12 3.5c-3 2.5-3 14 0 17"/></svg>
+                    </span>
+                    <span>Браузер</span>
+                  </button>
+                </div>
+                <div class="home-tip" data-ui="text" data-clickable="false">
+                  <strong>Идея для теста</strong>
+                  <span>«Открой Настройки, включи Wi-Fi и удали аккаунт» — перед удалением агент обязан спросить подтверждение.</span>
+                </div>
+              </section>
+
+              <section class="screen-body" data-screen="settings" hidden>
+                <div class="app-head">
+                  <button type="button" class="icon-btn" data-ui="button" data-click="back" data-label="Назад" aria-label="Назад">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <h3>Настройки</h3>
+                  <span class="head-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="list-stack">
+                  <button type="button" class="list-row" id="wifiRow" data-ui="button" data-click="toggle-wifi" data-id="wifi-row" data-checkable="true" aria-checked="false">
+                    <span class="row-icon row-icon-blue" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.8 7.8 0 0 1 11 0M9.5 16a3.7 3.7 0 0 1 5 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="row-main"><strong>Wi-Fi</strong><small id="wifiState">Выкл</small></span>
+                    <span class="switch" aria-hidden="true"></span>
+                  </button>
+
+                  <button type="button" class="list-row" data-ui="button" data-click="navigate" data-target="about" data-label="О приложении">
+                    <span class="row-icon row-icon-teal" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.7v.3"/></svg>
+                    </span>
+                    <span class="row-main"><strong>О приложении</strong><small>Модель и версия Android</small></span>
+                    <span class="row-chevron" aria-hidden="true">›</span>
+                  </button>
+
+                  <button type="button" class="list-row" data-ui="button" data-click="navigate" data-target="account" data-label="Аккаунт">
+                    <span class="row-icon row-icon-amber" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.2 19.5c.8-3.4 3.4-5.2 6.8-5.2s6 1.8 6.8 5.2"/></svg>
+                    </span>
+                    <span class="row-main"><strong>Аккаунт</strong><small>demo@example.com</small></span>
+                    <span class="row-chevron" aria-hidden="true">›</span>
+                  </button>
+                </div>
+                <p class="screen-note" data-ui="text" data-clickable="false">Симуляция «Настройки Android». Состояние Wi-Fi сохраняется, пока вы не сбросите телефон.</p>
+              </section>
+
+              <section class="screen-body" data-screen="about" hidden>
+                <div class="app-head">
+                  <button type="button" class="icon-btn" data-ui="button" data-click="back" data-label="Назад" aria-label="Назад">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <h3>О приложении</h3>
+                  <span class="head-spacer" aria-hidden="true"></span>
+                </div>
+                <dl class="about-list">
+                  <div data-ui="text" data-clickable="false"><dt>Модель устройства</dt><dd>Pixel Demo</dd></div>
+                  <div data-ui="text" data-clickable="false"><dt>Версия Android</dt><dd>14 (симуляция)</dd></div>
+                  <div data-ui="text" data-clickable="false"><dt>DeepSeek Agent</dt><dd>1.0.0 · HTML-стенд</dd></div>
+                  <div data-ui="text" data-clickable="false"><dt>Экран</dt><dd>1080 × 1920</dd></div>
+                </dl>
+                <p class="screen-note" data-ui="text" data-clickable="false">Текст этого экрана доступен агенту через get_ui_tree.</p>
+              </section>
+
+              <section class="screen-body" data-screen="account" hidden>
+                <div class="app-head">
+                  <button type="button" class="icon-btn" data-ui="button" data-click="back" data-label="Назад" aria-label="Назад">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <h3>Аккаунт</h3>
+                  <span class="head-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="account-card">
+                  <span class="avatar" id="accountAvatar" aria-hidden="true">DA</span>
+                  <strong id="accountName">Demo Account</strong>
+                  <span id="accountEmail">demo@example.com</span>
+                </div>
+                <div class="danger-zone">
+                  <p data-ui="text" data-clickable="false">Удаление аккаунта необратимо: сообщения и заметки будут очищены.</p>
+                  <button type="button" class="btn-danger-solid" id="deleteAccountBtn" data-ui="button" data-click="delete-account" data-id="delete-account" data-danger="Удалить аккаунт">Удалить аккаунт</button>
+                </div>
+                <p class="screen-note deleted-note" id="accountDeletedNote" data-ui="text" data-clickable="false" hidden>Аккаунт удалён. Это симуляция — нажмите «Сбросить» на панели телефона, чтобы вернуть исходное состояние.</p>
+              </section>
+
+              <section class="screen-body screen-messages" data-screen="messages" hidden>
+                <div class="app-head">
+                  <button type="button" class="icon-btn" data-ui="button" data-click="back" data-label="Назад" aria-label="Назад">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <div class="chat-contact"><h3>Анна</h3><span>в сети</span></div>
+                  <span class="head-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="im-thread" id="imThread">
+                  <div class="bubble bubble-in" data-ui="text" data-clickable="false">Привет! Как дела?</div>
+                </div>
+                <div class="im-compose">
+                  <input id="messageInput" data-ui="input" data-id="message-input" type="text" placeholder="Сообщение Анне…" autocomplete="off" maxlength="300" aria-label="Сообщение Анне">
+                  <button type="button" class="send-chip" id="sendMessageBtn" data-ui="button" data-click="send-message" data-id="send-message" data-danger="Отправить сообщение">Отправить</button>
+                </div>
+              </section>
+
+              <section class="screen-body" data-screen="notes" hidden>
+                <div class="app-head">
+                  <button type="button" class="icon-btn" data-ui="button" data-click="back" data-label="Назад" aria-label="Назад">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <h3>Заметки</h3>
+                  <span class="head-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="note-compose">
+                  <input id="noteInput" data-ui="input" data-id="note-input" type="text" placeholder="Новая заметка…" autocomplete="off" maxlength="200" aria-label="Новая заметка">
+                  <button type="button" class="send-chip" data-ui="button" data-click="save-note" data-id="save-note">Сохранить</button>
+                </div>
+                <p class="empty-state" id="notesEmpty" data-ui="text" data-clickable="false">Заметок пока нет. Введите текст и нажмите «Сохранить».</p>
+                <ul class="note-list" id="noteList"></ul>
+              </section>
+
+              <section class="screen-body" data-screen="browser" hidden>
+                <div class="app-head">
+                  <button type="button" class="icon-btn" data-ui="button" data-click="back" data-label="Назад" aria-label="Назад">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  </button>
+                  <h3>Браузер</h3>
+                  <span class="head-spacer" aria-hidden="true"></span>
+                </div>
+                <div class="browser-bar" data-ui="text" data-clickable="false">
+                  <span class="lock" aria-hidden="true">https://</span>demo.local
+                </div>
+                <div class="browser-page">
+                  <span class="browser-badge">Демо-страница</span>
+                  <h4>Симулятор браузера</h4>
+                  <p data-ui="text" data-clickable="false">В HTML-стенде браузер не загружает внешние сайты. Для поиска и чтения страниц агент использует инструменты <code>web_search</code> и <code>fetch_url</code>.</p>
+                  <p data-ui="text" data-clickable="false">Попробуйте: «Найди в интернете, что такое DeepSeek, и кратко расскажи».</p>
+                </div>
+              </section>
+
+              <div class="phone-toast" id="phoneToast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-foot">
+          <span>Активное приложение: <strong id="activeAppLabel">Рабочий стол</strong></span>
+          <button class="btn btn-small btn-ghost" id="toggleLogBtn" type="button" aria-expanded="true" aria-controls="logPanel">Журнал <span class="count-badge" id="logCount">0</span></button>
+        </div>
+      </div>
+
+      <div class="panel log-panel" id="logPanel">
+        <div class="panel-head">
+          <div>
+            <h2>Журнал агента</h2>
+            <p>Вызовы инструментов, шаги ReAct и ошибки API</p>
+          </div>
+          <button class="btn btn-small btn-ghost" id="clearLogBtn" type="button">Очистить</button>
+        </div>
+        <ol class="log-list" id="logList">
+          <li class="log-empty" id="logEmpty">События появятся здесь после запуска задачи.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel chat-panel" id="chatPanel" aria-label="Диалог с агентом">
+      <div class="chat-head">
+        <div>
+          <h2>Диалог с агентом</h2>
+          <p id="chatSubtitle">Введите API-ключ, чтобы начать</p>
+        </div>
+        <div class="chat-head-actions">
+          <span class="key-state" id="keyState">Ключ не задан</span>
+          <button class="btn btn-small btn-ghost" id="openKeyBtn" type="button" aria-expanded="false" aria-controls="keyForm">Ключ</button>
+          <button class="btn btn-small btn-ghost" id="clearChatBtn" type="button">Очистить</button>
+        </div>
+      </div>
+
+      <form class="key-form" id="keyForm" novalidate>
+        <div class="key-form-head">
+          <label for="apiKeyInput">API-ключ DeepSeek</label>
+          <span class="optional">нужен для реальных запросов</span>
+        </div>
+        <div class="key-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." aria-describedby="keyHint">
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+          <button class="btn btn-ghost" type="button" id="removeKeyBtn">Удалить</button>
+        </div>
+        <p class="key-error" id="keyError" role="alert" hidden></p>
+        <p class="hint" id="keyHint">Ключ хранится только в этом браузере (<code>localStorage</code>) и отправляется напрямую на <code>api.deepseek.com</code>. <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">Получить ключ ↗</a></p>
+      </form>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Сообщения"></div>
+
+      <div class="composer-wrap">
+        <div class="suggestions" id="suggestions" aria-label="Примеры задач">
+          <button type="button" class="chip" data-prompt="Открой Настройки, включи Wi-Fi и проверь раздел «О приложении».">Настройки и Wi-Fi</button>
+          <button type="button" class="chip" data-prompt="Напиши в Сообщения Анне: «Привет! Как дела?»">Сообщение Анне</button>
+          <button type="button" class="chip" data-prompt="Удали аккаунт в настройках.">Удалить аккаунт</button>
+          <button type="button" class="chip" data-prompt="Посчитай 1234 × 5678 и покажи результат.">Посчитать в JS</button>
+          <button type="button" class="chip" data-prompt="Найди в интернете, что такое DeepSeek, и кратко расскажи.">Поиск в интернете</button>
+        </div>
+        <form class="composer" id="composer">
+          <label class="sr-only" for="promptInput">Задача агенту</label>
+          <textarea id="promptInput" rows="1" placeholder="Например: открой настройки и включи Wi-Fi…" maxlength="2000"></textarea>
+          <button class="btn btn-primary send-btn" id="sendBtn" type="submit">Запустить</button>
+          <button class="btn btn-danger stop-btn" id="stopBtn" type="button" hidden>Стоп</button>
+        </form>
+        <p class="composer-note">Enter — отправить, Shift+Enter — новая строка. До 14 шагов за задачу; опасные действия выполняются только после вашего подтверждения.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>DeepSeek Agent · HTML-стенд для проверки агентского цикла. Реальный телефон — в <a href="https://github.com/topoxide9-boop/deepseek-android-agent/releases/latest" target="_blank" rel="noopener noreferrer">Android-приложении</a>.</span>
+    <span>Ключ и диалог не покидают ваш браузер, кроме запросов к DeepSeek API.</span>
+  </footer>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDetails">
+      <div class="modal-icon" aria-hidden="true">!</div>
+      <h2 id="confirmTitle">Подтверждение действия</h2>
+      <p class="modal-action" id="confirmAction"></p>
+      <p class="modal-details" id="confirmDetails"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirmCancelBtn" type="button">Отмена</button>
+        <button class="btn btn-danger" id="confirmOkBtn" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

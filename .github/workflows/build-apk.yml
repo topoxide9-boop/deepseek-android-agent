@@ -1,0 +1,102 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and build tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests and build debug APK
+        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload unit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publish APK to GitHub Releases
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: DeepSeek Agent — debug build ${{ github.run_number }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            ## DeepSeek Android Agent — debug APK
+
+            APK собран автоматически на GitHub Actions из коммита `${{ github.sha }}` ветки `main`.
+
+            ### Скачать
+            **[app-debug.apk](https://github.com/${{ github.repository }}/releases/download/build-${{ github.run_number }}/app-debug.apk)**
+
+            Постоянная ссылка на последнюю сборку:
+            https://github.com/${{ github.repository }}/releases/latest/download/app-debug.apk
+
+            ### Что внутри
+            - `AccessibilityService`: чтение UI-дерева, `clickAt`, `swipe`, `inputText`, системные кнопки и запуск приложений по пакету.
+            - `web_search` и `fetch_url` на OkHttp + Jsoup (DuckDuckGo с резервом на Bing, без платных API-ключей).
+            - `run_code`: JavaScript в песочнице Rhino (без доступа к Java, файлам и сети).
+            - ReAct-цикл с Function Calling к `https://api.deepseek.com/chat/completions` (модель `deepseek-chat`).
+            - Обязательное чтение UI-дерева перед каждым нажатием и подтверждение опасных действий.
+
+            ### Установка
+            1. Скачайте `app-debug.apk` и откройте его на телефоне (разрешите установку из этого источника).
+            2. Введите API-ключ DeepSeek и нажмите «Сохранить ключ».
+            3. Нажмите «Включить службу специальных возможностей» и включите **DeepSeek Android Agent**.
+               Если переключатель неактивен: «О приложении» → ⋮ → «Разрешить ограниченные настройки».
+            4. При желании разрешите показ поверх окон для плавающей кнопки «СТОП».
+
+            Подробная инструкция — в [README](https://github.com/${{ github.repository }}#readme).
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
