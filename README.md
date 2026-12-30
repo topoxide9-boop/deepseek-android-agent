@@ -145,7 +145,7 @@ export ANDROID_HOME=/path/to/android-sdk
 - `.github/workflows/build-apk.yml` запускается на каждый push и pull request в `main`, а также вручную (`workflow_dispatch`).
 - Шаги: JDK 17, Android SDK 34, `./gradlew testDebugUnitTest assembleDebug`, загрузка `app-debug-apk` и отчёта тестов в Artifacts.
 - Для push в `main` workflow создаёт релиз `build-<номер запуска>` с `app-debug.apk` и делает его последним. Прямая ссылка: `https://github.com/topoxide9-boop/deepseek-android-agent/releases/latest/download/app-debug.apk`.
-- `.github/workflows/deploy-demo.yml` публикует каталог `demo/` на GitHub Pages.
+- `.github/workflows/deploy-demo.yml` публикует каталог `demo/` в ветку `gh-pages` (GitHub Pages настроен на `gh-pages` / `/`). Обновить стенд вручную можно, скопировав `demo/` в ветку `gh-pages`.
 
 ## HTML-стенд
 
